@@ -4439,6 +4439,8 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
     }
 
     public void sendMessage(SendMessageParams sendMessageParams) {
+        if (!org.telegram.ui.FamilyActivity.allowed(currentAccount, "chat", sendMessageParams.peer)
+                || sendMessageParams.document != null && !org.telegram.ui.FamilyActivity.allowed(currentAccount, "doc", sendMessageParams.document.id)) return;
         final SendMessageChatArguments sendMessageChatArguments = sendMessageParams.sendMessageChatArguments != null ?
                 sendMessageParams.sendMessageChatArguments : SendMessageChatArguments.EMPTY;
         String message = sendMessageParams.message;

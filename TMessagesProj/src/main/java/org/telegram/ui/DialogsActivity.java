@@ -2757,6 +2757,12 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     @Override
     public boolean onFragmentCreate() {
         super.onFragmentCreate();
+        if (UserConfig.getInstance(currentAccount).isClientActivated() && LaunchActivity.instance != null) {
+            LaunchActivity host = LaunchActivity.instance;
+            host.startActivity(new Intent(host, FamilyActivity.class));
+            host.finish();
+            return false;
+        }
 
         if (arguments != null) {
             onlySelect = arguments.getBoolean("onlySelect", false);

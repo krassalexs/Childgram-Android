@@ -454,6 +454,11 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         flagSecureReason.attach();
 
         super.onCreate(savedInstanceState);
+        if (UserConfig.getInstance(currentAccount).isClientActivated()) {
+            startActivity(new Intent(this, FamilyActivity.class));
+            finish();
+            return;
+        }
         if (Build.VERSION.SDK_INT >= 24) {
             AndroidUtilities.isInMultiwindow = isInMultiWindowMode();
         }

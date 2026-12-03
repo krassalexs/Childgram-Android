@@ -213,6 +213,8 @@
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
         </activity-alias>
 
+        <activity android:name="org.telegram.ui.FamilyActivity" android:exported="false" android:theme="@android:style/Theme.Material.Light" />
+
         <activity
             android:name="org.telegram.ui.LaunchActivity"
             android:theme="@style/Theme.TMessages.Start"
@@ -553,7 +555,7 @@
         />
         <service
             android:name=".voip.VoIPService"
-            android:enabled="true"
+            android:enabled="false"
             android:exported="false"
             android:foregroundServiceType="camera|microphone|mediaPlayback|mediaProjection"
         />
@@ -564,7 +566,7 @@
             android:foregroundServiceType="mediaPlayback"
         />
         <service
-            android:name=".MusicBrowserService"
+            android:enabled="false" android:name=".MusicBrowserService"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback"
         >
@@ -573,7 +575,7 @@
             </intent-filter>
         </service>
         <service
-            android:name=".voip.TelegramConnectionService"
+            android:enabled="false" android:name=".voip.TelegramConnectionService"
             android:permission="android.permission.BIND_TELECOM_CONNECTION_SERVICE"
             android:exported="true"
             android:foregroundServiceType="dataSync"
@@ -613,10 +615,10 @@
             </intent-filter>
         </receiver>
 
-        <receiver android:name=".WearReplyReceiver" android:enabled="true"/>
+        <receiver android:name=".WearReplyReceiver" android:enabled="false"/>
 
         <service
-            android:name=".WearAuthListenerService"
+            android:enabled="false" android:name=".WearAuthListenerService"
             android:exported="true">
             <intent-filter>
                 <action android:name="com.google.android.gms.wearable.MESSAGE_RECEIVED" />
@@ -626,7 +628,7 @@
 
         <receiver android:name=".StopLiveLocationReceiver" android:enabled="true"/>
 
-        <receiver android:name=".PopupReplyReceiver" android:enabled="true"/>
+        <receiver android:name=".PopupReplyReceiver" android:enabled="false"/>
 
         <receiver android:name=".NotificationCallbackReceiver" android:enabled="true" android:exported="false"/>
 
@@ -661,7 +663,7 @@
             android:name=".voip.CallNotificationSoundProvider"
             android:exported="true"/>
 
-        <receiver android:name=".ChatsWidgetProvider" android:exported="false">
+        <receiver android:enabled="false" android:name=".ChatsWidgetProvider" android:exported="false">
             <meta-data android:name="android.appwidget.provider"
                 android:resource="@xml/chats_widget_info" />
             <intent-filter>
@@ -676,7 +678,7 @@
             android:exported="false"
         />
 
-        <receiver android:name=".ContactsWidgetProvider" android:exported="false">
+        <receiver android:enabled="false" android:name=".ContactsWidgetProvider" android:exported="false">
             <meta-data android:name="android.appwidget.provider"
                 android:resource="@xml/contacts_widget_info" />
             <intent-filter>
@@ -722,7 +724,7 @@
         <meta-data android:name="com.google.android.gms.car.application" android:resource="@xml/automotive_app_desc" />
 
         <service
-            android:name="org.telegram.messenger.car.TelegramCarAppService"
+            android:enabled="false" android:name="org.telegram.messenger.car.TelegramCarAppService"
             android:exported="true"
             android:foregroundServiceType="connectedDevice">
             <intent-filter>
